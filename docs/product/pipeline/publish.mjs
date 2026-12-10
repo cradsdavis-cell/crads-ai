@@ -151,10 +151,17 @@ function tocFor(pg) {
 }
 
 // Structured data for a docs page (2026-10-11, SEO/GEO pass). The ids point at
-// the entities the site's home page already defines (the SoftwareApplication and
-// Sam), so every docs page is tied to the same Crads-AI rather than floating.
+// the entities the sites already define (the SoftwareApplication on crads-ai.com,
+// Sam on restlessoptimism.com since the rename to Restless Optimism), so every docs page is tied
+// to the same Crads-AI and the same Sam rather than floating. Sam is written out
+// in full because search engines don't follow an @id to another page.
 const APP_ID = `${SITE_URL}/#crads-ai`;
-const SAM_ID = `${SITE_URL}/#sam-davis`;
+const SAM = {
+  '@type': 'Person',
+  '@id': 'https://restlessoptimism.com/#sam-davis',
+  name: 'Sam Davis',
+  url: 'https://restlessoptimism.com/about',
+};
 
 function crumbs(title, pathname) {
   const items = [
@@ -174,7 +181,7 @@ function article(pg) {
     inLanguage: 'en',
     isPartOf: { '@type': 'WebSite', name: 'Crads-AI', url: `${SITE_URL}/` },
     about: { '@id': APP_ID },
-    publisher: { '@id': SAM_ID },
+    publisher: SAM,
   };
 }
 
